@@ -49,11 +49,13 @@ CMakeFiles/server.dir/src/server/server.c.o: /home/dev/Projects/HTTP-Server/src/
   /usr/include/bits/types/__FILE.h \
   /usr/include/bits/types/__fpos64_t.h \
   /usr/include/bits/types/__fpos_t.h \
+  /usr/include/bits/types/__locale_t.h \
   /usr/include/bits/types/__mbstate_t.h \
   /usr/include/bits/types/__sigset_t.h \
   /usr/include/bits/types/clock_t.h \
   /usr/include/bits/types/clockid_t.h \
   /usr/include/bits/types/cookie_io_functions_t.h \
+  /usr/include/bits/types/locale_t.h \
   /usr/include/bits/types/once_flag.h \
   /usr/include/bits/types/sigset_t.h \
   /usr/include/bits/types/struct_FILE.h \
@@ -80,6 +82,8 @@ CMakeFiles/server.dir/src/server/server.c.o: /home/dev/Projects/HTTP-Server/src/
   /usr/include/stdc-predef.h \
   /usr/include/stdio.h \
   /usr/include/stdlib.h \
+  /usr/include/string.h \
+  /usr/include/strings.h \
   /usr/include/sys/cdefs.h \
   /usr/include/sys/select.h \
   /usr/include/sys/socket.h \
@@ -92,6 +96,8 @@ CMakeFiles/server.dir/src/server/server.c.o: /home/dev/Projects/HTTP-Server/src/
 /usr/include/unistd.h:
 
 /usr/include/sys/cdefs.h:
+
+/usr/include/strings.h:
 
 /usr/include/stdlib.h:
 
@@ -120,6 +126,8 @@ CMakeFiles/server.dir/src/server/server.c.o: /home/dev/Projects/HTTP-Server/src/
 /usr/include/stdio.h:
 
 /usr/include/bits/types/timer_t.h:
+
+/usr/include/bits/types/struct_timespec.h:
 
 /usr/include/bits/waitflags.h:
 
@@ -150,6 +158,8 @@ CMakeFiles/server.dir/src/server/server.c.o: /home/dev/Projects/HTTP-Server/src/
 /usr/include/bits/byteswap.h:
 
 /home/dev/Projects/HTTP-Server/src/server/server.c:
+
+/usr/include/string.h:
 
 /usr/include/bits/time64.h:
 
@@ -185,6 +195,12 @@ CMakeFiles/server.dir/src/server/server.c.o: /home/dev/Projects/HTTP-Server/src/
 
 /usr/include/asm-generic/sockios.h:
 
+/usr/include/bits/types/struct_osockaddr.h:
+
+/usr/include/bits/socket_type.h:
+
+/home/dev/Projects/HTTP-Server/include/server.h:
+
 /usr/include/bits/atomic_wide_counter.h:
 
 /usr/include/bits/types/clockid_t.h:
@@ -197,13 +213,13 @@ CMakeFiles/server.dir/src/server/server.c.o: /home/dev/Projects/HTTP-Server/src/
 
 /usr/include/asm/posix_types_64.h:
 
+/usr/include/bits/types/locale_t.h:
+
 /usr/include/bits/floatn.h:
 
 /usr/include/asm/bitsperlong.h:
 
 /usr/include/asm/socket.h:
-
-/usr/include/bits/types/struct_timespec.h:
 
 /usr/include/bits/pthreadtypes.h:
 
@@ -249,14 +265,10 @@ CMakeFiles/server.dir/src/server/server.c.o: /home/dev/Projects/HTTP-Server/src/
 
 /usr/include/bits/types/__fpos_t.h:
 
+/usr/include/bits/types/__locale_t.h:
+
 /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stddef.h:
 
 /usr/include/bits/types/__mbstate_t.h:
 
 /usr/include/bits/types/struct_FILE.h:
-
-/usr/include/bits/socket_type.h:
-
-/home/dev/Projects/HTTP-Server/include/server.h:
-
-/usr/include/bits/types/struct_osockaddr.h:

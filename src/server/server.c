@@ -1,13 +1,27 @@
 #include <bits/sockaddr.h>
 #include <netinet/in.h>
+#include <stddef.h>
 #include <stdlib.h>
 #include <sys/socket.h>
 #include <unistd.h>
+#include <string.h>
 
 #include "server.h"
 #include "socket.c"
 
 #include "routes.h"
+
+void fetch_request_file(char* path)
+{
+	printf("Route_home: %ld | Path: %ld\n", sizeof(route_home.path), sizeof(path));
+	
+	if (strcmp(route_home.path,path) == 0)
+	{
+		printf("HOME\n");
+	}
+
+}
+
 void fetch_client_info(HTTPRequest* req, char* client_buff) 
 {
 		if (sscanf(client_buff, "%15s %255s %15s", req->method, req->path, req->protocol)){
@@ -30,9 +44,7 @@ struct sockaddr_in create_address(int port, sa_family_t address_family)
 }
 
 
-void create_server(int port)
-{
-
+void create_server(int port) {
 	int s_socket = create_socket(); // Server Socket
 
 	struct sockaddr_in server_address = create_address(
@@ -54,12 +66,18 @@ void create_server(int port)
 		listen(s_socket, 5); // Listen for requests
 	}		
 
+	printf("before for loop\n");
+
 
 	// keep server active || server loop
 	for(;;) {
+		printf("for loop\n");
+		
+		// client socket can be anything.
 		int client_socket = accept(s_socket,NULL,NULL);
-		char client_buff[1024];
+		char client_buff[1024]; // buffer
 			
+		// reads buffer size
 		ssize_t bytes_read = read(client_socket, client_buff, sizeof(client_buff)-1);
 		if ( bytes_read < 0 ) {
 			printf("-- No bytes read, closing client connection!\n");
@@ -67,20 +85,21 @@ void create_server(int port)
 		} 
 
 		client_buff[bytes_read] = '\0';
-		
-		// -- print client requests -- //
-		printf("-- Received Request --\n%s\n---------------------\n", client_buff);
+	
 		
 		// -- fetching client request -- //
 		HTTPRequest request;	
-		fetch_client_info(&request, client_buff);	
+		fetch_client_info(&request, client_buff);	// prints : (path: 'path')
 
-		printf("request parsed through 'fetch_client_info': %s\n\n", request.path);
+
 		
-		printf("%s", route_info.path);
 		// -- fetch correct route data | file data -- //
-			
+		fetch_request_file(request.path);	
 		
+
+
+
+
 		// char server_message[256] = "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\n\r\n";
 		// char server_message2[256] = "<a href='welcome'>clickme</a>";
 		//

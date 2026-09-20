@@ -7,10 +7,11 @@
 
 typedef struct {
 	char method[16];
-	char path[256];
+	char path[32];
 	char protocol[16];
 } HTTPRequest;
 
+void fetch_request_file(char* path);
 void fetch_client_info(HTTPRequest *req, char* client_buff);
 
 struct sockaddr_in create_address(int port, sa_family_t address_family);

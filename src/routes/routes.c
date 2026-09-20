@@ -11,3 +11,8 @@ ROUTE route_home = {
 	.path = "/",
 };
 
+
+ROUTECONTAINER route_container = {
+	route_home,
+	route_info,
+}
