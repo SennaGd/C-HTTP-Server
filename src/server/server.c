@@ -95,7 +95,7 @@ void create_server(int port) {
 
 		
 		// sending data to user
-		read_file(client_socket);
+		read_file(client_socket, request.path);
 
 		close(client_socket);
 	}
