@@ -90,10 +90,6 @@ void create_server(int port) {
 			printf("request: %s\n", request.path);
 		}
 
-		char server_message  [256] = "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\n\r\n";
-		send(client_socket, server_message, strlen(server_message),0);
-
-		
 		// sending data to user
 		read_file(client_socket, request.path);
 

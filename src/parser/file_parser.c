@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <sys/socket.h>
+#include <unistd.h>
 
 void read_file(int fd, char* request_path) {
 	FILE *fptr = NULL;	
@@ -36,19 +37,28 @@ void read_file(int fd, char* request_path) {
 	}
 
 	char filetype[idx]; 
+
+	// copy from start_idx -> end_idx to get filetype!
 	strncpy(filetype, filepath + strlen(filepath)-idx, strlen(filepath));
 	printf("%s\n", filetype);	
 	
 
 	// sending MIME type
+	char buf [256];
+	if ( strcmp(filetype, "html") == 0 ) {
+		strcpy(buf, "\r\nContent-Type: text/html\r\n\r\n");
 
-	// parse file contents
+	} else if ( strcmp(filetype, "css") == 0) {
+		strcpy(buf, "\r\nContent-Type: text/css\r\n");
+	}
+	send(fd, buf, sizeof(buf),0);
+
 	char file_buf[256];
+	// parse file contents
 	while(fgets(file_buf, 256, fptr)) {
 		if (strlen(file_buf) <= 2) {
 			break;
 		} 
-
 		send(fd, file_buf, strlen(file_buf), 0);
 	}
 
