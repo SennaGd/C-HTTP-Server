@@ -1,5 +1,5 @@
 CMakeFiles/file_parser.dir/src/parser/file_parser.c.o: \
- /home/dev/Projects/HTTP-Server/src/parser/file_parser.c \
+ /home/dev/Projects/C-HTTP-Server/src/parser/file_parser.c \
  /usr/include/stdc-predef.h /usr/include/stdio.h \
  /usr/include/bits/libc-header-start.h /usr/include/features.h \
  /usr/include/features-time64.h /usr/include/bits/wordsize.h \

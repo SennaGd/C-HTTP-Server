@@ -6,9 +6,6 @@ typedef struct {
 	char *path;
 } ROUTE;
 
-struct {
-
-} ROUTECONTAINER;
 
 typedef struct ROUTECONTAINER_S ROUTECONTAINER;
 

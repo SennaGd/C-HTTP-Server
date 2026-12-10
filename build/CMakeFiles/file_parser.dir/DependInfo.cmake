@@ -8,7 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/home/dev/Projects/HTTP-Server/src/parser/file_parser.c" "CMakeFiles/file_parser.dir/src/parser/file_parser.c.o" "gcc" "CMakeFiles/file_parser.dir/src/parser/file_parser.c.o.d"
+  "/home/dev/Projects/C-HTTP-Server/src/parser/file_parser.c" "CMakeFiles/file_parser.dir/src/parser/file_parser.c.o" "gcc" "CMakeFiles/file_parser.dir/src/parser/file_parser.c.o.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

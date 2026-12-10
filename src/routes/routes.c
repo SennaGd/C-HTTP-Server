@@ -12,7 +12,3 @@ ROUTE route_home = {
 };
 
 
-ROUTECONTAINER route_container = {
-	route_home,
-	route_info,
-}

@@ -8,7 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/home/dev/Projects/HTTP-Server/src/routes/route_handler.c" "CMakeFiles/route_handler.dir/src/routes/route_handler.c.o" "gcc" "CMakeFiles/route_handler.dir/src/routes/route_handler.c.o.d"
+  "/home/dev/Projects/C-HTTP-Server/src/routes/route_handler.c" "CMakeFiles/route_handler.dir/src/routes/route_handler.c.o" "gcc" "CMakeFiles/route_handler.dir/src/routes/route_handler.c.o.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

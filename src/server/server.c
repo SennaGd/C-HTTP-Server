@@ -96,15 +96,17 @@ void create_server(int port) {
 		// -- fetch correct route data | file data -- //
 		fetch_request_file(request.path);	
 		
+		// sending data to user
+		char server_message  [256] = "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\n\r\n";
+		char server_message2 [256] = "<a href='welcome'>clickme</a>";
 
+		
+		send(client_socket, server_message, strlen(server_message), 0);
+		send(client_socket, server_message2, strlen(server_message2), 0);
 
-
-
-		// char server_message[256] = "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\n\r\n";
-		// char server_message2[256] = "<a href='welcome'>clickme</a>";
-		//
-		//	send(client_socket, server_message, strlen(server_message), 0);
-		//	send(client_socket, server_message2, strlen(server_message2), 0);
+		// use the same variable with different value
+		strcpy(server_message2, "<h1>Hello!</h1>");
+		send(client_socket, server_message2, strlen(server_message2), 0);
 		
 
 		close(client_socket);

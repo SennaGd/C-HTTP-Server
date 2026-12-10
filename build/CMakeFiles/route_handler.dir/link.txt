@@ -1,2 +1,2 @@
-/usr/bin/ar qc libroute_handler.a CMakeFiles/route_handler.dir/src/routes/route_handler.c.o
-/usr/bin/ranlib libroute_handler.a
+/usr/sbin/ar qc libroute_handler.a CMakeFiles/route_handler.dir/src/routes/route_handler.c.o
+/usr/sbin/ranlib libroute_handler.a
