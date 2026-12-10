@@ -50,4 +50,5 @@ CMakeFiles/server.dir/src/server/server.c.o: \
  /usr/include/bits/types/FILE.h /usr/include/bits/types/struct_FILE.h \
  /usr/include/bits/types/cookie_io_functions_t.h \
  /usr/include/bits/stdio_lim.h \
- /home/dev/Projects/C-HTTP-Server/include/routes.h
+ /home/dev/Projects/C-HTTP-Server/include/routes.h \
+ /home/dev/Projects/C-HTTP-Server/include/file_parser.h

@@ -1,10 +1,8 @@
 #include "server.h"
-#include "file_parser.h"
 #include <stdlib.h>
 
 int main(int argc, char *argv[]) 
 {
-	read_file();
 
 	// if args given parse to int > use as port
 	if (argc > 1) {

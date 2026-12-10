@@ -10,23 +10,20 @@
 #include "socket.c"
 
 #include "routes.h"
+#include "file_parser.h"
 
 void fetch_request_file(char* path)
 {
-	printf("Route_home: %ld | Path: %ld\n", sizeof(route_home.path), sizeof(path));
-	
 	if (strcmp(route_home.path,path) == 0)
 	{
-		printf("HOME\n");
+	//	printf("HOME\n");
 	}
 
 }
 
 void fetch_client_info(HTTPRequest* req, char* client_buff) 
 {
-		if (sscanf(client_buff, "%15s %255s %15s", req->method, req->path, req->protocol)){
-			printf("path: %s\n", req->path);
-		}
+	sscanf(client_buff, "%15s %255s %15s", req->method, req->path, req->protocol);
 }
 
 struct sockaddr_in create_address(int port, sa_family_t address_family)
@@ -62,17 +59,12 @@ void create_server(int port) {
 		printf("Failed to bind server to port: %d\n", port); 
 		exit(EXIT_FAILURE);
 	} else { // start server listener
-		printf("Server listening on port: '\e]8;;http://127.0.0.1:%d\e\\127.0.0.1:%d\e]8;;\e\\'  \n", port, port);
+		printf("Server listening on port: '\e]8;;http://127.0.0.1:%d\e\\127.0.0.1:%d\e]8;;\e\\'  \n\n", port, port);
 		listen(s_socket, 5); // Listen for requests
 	}		
 
-	printf("before for loop\n");
-
-
 	// keep server active || server loop
 	for(;;) {
-		printf("for loop\n");
-		
 		// client socket can be anything.
 		int client_socket = accept(s_socket,NULL,NULL);
 		char client_buff[1024]; // buffer
@@ -89,26 +81,23 @@ void create_server(int port) {
 		
 		// -- fetching client request -- //
 		HTTPRequest request;	
-		fetch_client_info(&request, client_buff);	// prints : (path: 'path')
+		if (sscanf(client_buff, 
+					"%15s %255s %15s", 
+					request.method, 
+					request.path, 
+					request.protocol)) 
+		{
+			printf("request: %s\n", request.path);
+		}
 
+		char server_message  [256] = "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\n\r\n";
+		send(client_socket, server_message, strlen(server_message),0);
 
-		
-		// -- fetch correct route data | file data -- //
-		fetch_request_file(request.path);	
 		
 		// sending data to user
-		char server_message  [256] = "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\n\r\n";
-		char server_message2 [256] = "<a href='welcome'>clickme</a>";
-
-		
-		send(client_socket, server_message, strlen(server_message), 0);
-		send(client_socket, server_message2, strlen(server_message2), 0);
-
-		// use the same variable with different value
-		strcpy(server_message2, "<h1>Hello!</h1>");
-		send(client_socket, server_message2, strlen(server_message2), 0);
-		
+		read_file(client_socket);
 
 		close(client_socket);
 	}
 }
+

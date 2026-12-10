@@ -3,6 +3,7 @@
 
 CMakeFiles/server.dir/src/server/server.c.o
  /home/dev/Projects/C-HTTP-Server/src/server/server.c
+ /home/dev/Projects/C-HTTP-Server/include/file_parser.h
  /home/dev/Projects/C-HTTP-Server/include/routes.h
  /home/dev/Projects/C-HTTP-Server/include/server.h
  /home/dev/Projects/C-HTTP-Server/src/server/socket.c
