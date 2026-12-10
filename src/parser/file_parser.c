@@ -23,7 +23,7 @@ void read_file(int fd, char* request_path) {
 
 	fptr = fopen(filepath, "r");
 	if (fptr == NULL) {
-		printf("error reading file");
+		printf("error reading file. \n");
 		return; // return if failed to read
 	}
 
@@ -46,19 +46,21 @@ void read_file(int fd, char* request_path) {
 	// sending MIME type
 	char buf [256];
 	if ( strcmp(filetype, "html") == 0 ) {
-		strcpy(buf, "\r\nContent-Type: text/html\r\n\r\n");
+		strcpy(buf, "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\n\r\n");
 
 	} else if ( strcmp(filetype, "css") == 0) {
-		strcpy(buf, "\r\nContent-Type: text/css\r\n");
+		strcpy(buf, "HTTP/1.1 200 Ok\r\nContent-Type: text/css\r\n\r\n");
 	}
-	send(fd, buf, sizeof(buf),0);
+	send(fd, buf, strlen(buf),0); // <------ sizeof is bad
+	// send(fd, buf, strlen(buf),0); // <------ sizeof is bad
+	//				 ^^^^^^ -> the length of the text
+	// send(fd, buf, sizeof(buf),0); // <------ sizeof is bad
+	//				 ^^^^^^ -> 256 characters
 
 	char file_buf[256];
 	// parse file contents
-	while(fgets(file_buf, 256, fptr)) {
-		if (strlen(file_buf) <= 2) {
-			break;
-		} 
+	ssize_t bytes_read;
+	while(fgets(file_buf, sizeof(file_buf), fptr)) {
 		send(fd, file_buf, strlen(file_buf), 0);
 	}
 
