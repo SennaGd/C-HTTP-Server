@@ -6,11 +6,11 @@ void read_file(int fd, char* request_path) {
 	FILE *fptr = NULL;	
 	
 	char filepath[256];
+	bool f_dot = false; 
 	strcpy(filepath, "html");
-	printf("REQUEST_PATH: %s\n", request_path);
+
 	// concatenate "html" followed by the filename/path
 	strcat(filepath, request_path);
-	printf("FILEPATH: %s\n", filepath);
 
 
 	if (strcmp(request_path,"/") == 0) {
@@ -25,8 +25,22 @@ void read_file(int fd, char* request_path) {
 		printf("error reading file");
 		return; // return if failed to read
 	}
-	// fetching filetype -> for declaring MIME type	
 
+	// fetching filetype -> for declaring MIME type	
+	int idx = 0; // index for typelength
+	for (int i = 0; i < strlen(filepath)-1; i++) {
+		if (filepath[i] == '.' || f_dot) {
+			f_dot = true;	
+			idx++;
+		}
+	}
+
+	char filetype[idx]; 
+	strncpy(filetype, filepath + strlen(filepath)-idx, strlen(filepath));
+	printf("%s\n", filetype);	
+	
+
+	// sending MIME type
 
 	// parse file contents
 	char file_buf[256];
@@ -34,9 +48,8 @@ void read_file(int fd, char* request_path) {
 		if (strlen(file_buf) <= 2) {
 			break;
 		} 
-		if(send(fd, file_buf, strlen(file_buf), 0)) {
-			printf("%s\n", file_buf);
-		};
+
+		send(fd, file_buf, strlen(file_buf), 0);
 	}
 
 	fclose(fptr);
