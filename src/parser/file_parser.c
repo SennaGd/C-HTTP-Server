@@ -14,45 +14,49 @@ int get_filetype(char *out, size_t out_size, char filepath[256]) {
 	return 1;
 }
 
+
 void read_file(int fd, char* request_path) {
-	FILE *fptr = NULL;	
+	printf("-----------------------------------------------------------\n\n");
+	FILE *fptr = NULL;
 	
-	char filepath[256];
-	bool f_dot = false; 
-	strcpy(filepath, "html");
+	char filepath[256] = "html-src";	// insert source code folder 
+	char filetype[128];					// filetype 
 
 	// concatenate "html" followed by the filename/path
 	strcat(filepath, request_path);
 
-	// fetching filetype -> for declaring MIME type	
-	char filetype[128]; 
-	int res = get_filetype(filetype, sizeof(filetype), filepath);
-	if (res == 1) {
-		strcpy(filetype, "html");
-		strcat(filepath, ".html");
-	}
+	// fetching filetype -> for declaring media types (MIME type) type	
 
-	if (strcmp(request_path,"/") == 0) {
-		printf("%s\n",request_path);
-		strcpy(filepath, "html/index.html");
-		strcpy(filetype, "html");
-	}
-	
+	switch (strlen(request_path)) {
+		case 1:
+			// check if request_path is equal to "/" 
+			// - assign filepath to index.html
+			if (strcmp(request_path, "/") == 0) {
+				strcpy(filepath, "html-src/index.html"); 
+				strcpy(filetype, "html");
+			}	
+			break;
 
+		default: 
+			// default to pages folder when request_path is longer than 1
+			printf("filepath before:%s\n", filepath);
+			get_filetype(filetype, sizeof(filetype), filepath);
+			printf("filepath after:%s\n", filepath);
+			break;
+	}
 	printf("Reading file: %s\n", filepath);
 		
 	fptr = fopen(filepath, "r");
 	if (fptr == NULL) {
-		printf("error reading file. \n");
+		printf("error reading file: %s\n", filepath);
 		return; // return if failed to read
 	}
 
 
-	printf("filetype::; %s\n", filetype);
 	// copy from start_idx -> end_idx to get filetype!
 	//strncpy(filetype, filepath + strlen(filepath)-idx, strlen(filepath));
 	
-	printf("filetype: %s\n", filetype);
+//	printf("filetype: %s\n", filetype);
 
 	// sending MIME type
 	char buf [256];
@@ -84,9 +88,9 @@ void read_file(int fd, char* request_path) {
 	}
 
 	fclose(fptr);
+	printf("-----------------------------------------------------------\n\n");
 
 	return;
 }
-
 
 

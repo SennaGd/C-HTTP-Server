@@ -1,4 +1,3 @@
-#include <bits/sockaddr.h>
 #include <netinet/in.h>
 #include <stddef.h>
 #include <stdlib.h>
@@ -87,7 +86,7 @@ void create_server(int port) {
 					request.path, 
 					request.protocol)) 
 		{
-			printf("request: %s\n", request.path);
+		//		printf("request: %s\n", request.path);
 		}
 
 		// sending data to user
