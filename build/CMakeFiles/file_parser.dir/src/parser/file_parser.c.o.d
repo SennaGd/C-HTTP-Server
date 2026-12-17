@@ -42,4 +42,7 @@ CMakeFiles/file_parser.dir/src/parser/file_parser.c.o: \
  /usr/include/bits/types/struct_osockaddr.h /usr/include/unistd.h \
  /usr/include/bits/posix_opt.h /usr/include/bits/environments.h \
  /usr/include/bits/confname.h /usr/include/bits/getopt_posix.h \
- /usr/include/bits/getopt_core.h /usr/include/bits/unistd_ext.h
+ /usr/include/bits/getopt_core.h /usr/include/bits/unistd_ext.h \
+ /usr/include/sys/stat.h /usr/include/bits/stat.h \
+ /usr/include/bits/struct_stat.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdbool.h

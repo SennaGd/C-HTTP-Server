@@ -30,10 +30,12 @@ CMakeFiles/file_parser.dir/src/parser/file_parser.c.o: /home/dev/Projects/C-HTTP
   /usr/include/bits/sockaddr.h \
   /usr/include/bits/socket.h \
   /usr/include/bits/socket_type.h \
+  /usr/include/bits/stat.h \
   /usr/include/bits/stdint-intn.h \
   /usr/include/bits/stdio_lim.h \
   /usr/include/bits/struct_mutex.h \
   /usr/include/bits/struct_rwlock.h \
+  /usr/include/bits/struct_stat.h \
   /usr/include/bits/thread-shared-types.h \
   /usr/include/bits/time64.h \
   /usr/include/bits/timesize.h \
@@ -75,11 +77,15 @@ CMakeFiles/file_parser.dir/src/parser/file_parser.c.o: /home/dev/Projects/C-HTTP
   /usr/include/sys/cdefs.h \
   /usr/include/sys/select.h \
   /usr/include/sys/socket.h \
+  /usr/include/sys/stat.h \
   /usr/include/sys/types.h \
   /usr/include/unistd.h \
   /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdarg.h \
+  /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdbool.h \
   /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stddef.h
 
+
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdbool.h:
 
 /usr/include/unistd.h:
 
@@ -98,6 +104,8 @@ CMakeFiles/file_parser.dir/src/parser/file_parser.c.o: /home/dev/Projects/C-HTTP
 /usr/include/features.h:
 
 /usr/include/bits/wordsize.h:
+
+/usr/include/bits/unistd_ext.h:
 
 /usr/include/bits/sockaddr.h:
 
@@ -161,6 +169,10 @@ CMakeFiles/file_parser.dir/src/parser/file_parser.c.o: /home/dev/Projects/C-HTTP
 
 /usr/include/bits/types/cookie_io_functions_t.h:
 
+/usr/include/bits/uintn-identity.h:
+
+/usr/include/bits/typesizes.h:
+
 /usr/include/sys/socket.h:
 
 /usr/include/asm-generic/sockios.h:
@@ -187,17 +199,21 @@ CMakeFiles/file_parser.dir/src/parser/file_parser.c.o: /home/dev/Projects/C-HTTP
 
 /usr/include/asm-generic/socket.h:
 
+/usr/include/bits/types/locale_t.h:
+
 /usr/include/asm/posix_types.h:
 
 /usr/include/asm/posix_types_64.h:
 
-/usr/include/bits/types/locale_t.h:
+/usr/include/bits/stat.h:
 
 /usr/include/bits/stdint-intn.h:
 
 /usr/include/bits/types/struct_timeval.h:
 
 /usr/include/bits/stdio_lim.h:
+
+/usr/include/bits/struct_stat.h:
 
 /usr/include/bits/getopt_core.h:
 
@@ -209,13 +225,7 @@ CMakeFiles/file_parser.dir/src/parser/file_parser.c.o: /home/dev/Projects/C-HTTP
 
 /usr/include/bits/types/__fpos_t.h:
 
-/usr/include/bits/typesizes.h:
-
-/usr/include/bits/uintn-identity.h:
-
 /usr/include/bits/types/__locale_t.h:
-
-/usr/include/bits/unistd_ext.h:
 
 /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stddef.h:
 
@@ -226,6 +236,8 @@ CMakeFiles/file_parser.dir/src/parser/file_parser.c.o: /home/dev/Projects/C-HTTP
 /usr/include/bits/types/clockid_t.h:
 
 /usr/include/bits/types/sigset_t.h:
+
+/usr/include/sys/stat.h:
 
 /usr/include/bits/types/struct_FILE.h:
 
